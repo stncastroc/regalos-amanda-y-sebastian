@@ -260,12 +260,11 @@ document.getElementById('closeCart').addEventListener('click', close);
 veil.addEventListener('click', e => { if (e.target === veil) close(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && veil.classList.contains('open')) close(); });
 
-document.getElementById('bank').innerHTML = BANK.map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b><button class="copy" data-copy="${esc(v)}">Copiar</button></div>`).join('');
+document.getElementById('bank').innerHTML = BANK.map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join('');
 async function copy(text, btn) {
   try { await navigator.clipboard.writeText(text); const t = btn.textContent; btn.textContent = '¡Copiado!'; setTimeout(() => btn.textContent = t, 1600); }
   catch (e) { btn.textContent = 'Copia a mano'; }
 }
-document.getElementById('bank').addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (b) copy(b.dataset.copy, b); });
 document.getElementById('copyAll').addEventListener('click', e => copy(BANK.map(([k, v]) => k + ': ' + v).join('\n') + '\nMonto: ' + clp(totalOf()), e.currentTarget));
 
 document.getElementById('form').addEventListener('submit', async e => {
